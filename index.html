@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZoneRevive: new controls for a Russound CAV6.6</title>
+<link rel="canonical" href="https://zonerevive.com/">
+<meta property="og:title" content="Your home controller died. Your Russound CAV6.6 didn’t.">
+<meta property="og:description" content="A small box and a framed 9 inch touch display that give a Russound CAV6.6 its controls back. $699, first orders open.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zonerevive.com/"><meta property="og:image" content="https://zonerevive.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Control your Russound CAV6.6 from a 9 inch touch display or any phone when the ELAN or other home controller in front of it has died. Plugs into the RS‑232 port. Keeps your amplifier, speakers and wiring.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%2314120b'/%3E%3Cpath fill='%23ffd21f' d='M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16140d);--ink:light-dark(#14120b,#f6f1de);--soft:light-dark(#5a5540,#bdb596);--line:light-dark(#d9d4bd,#3d3826);--red:light-dark(#c4142d,#ff7a86);--y:#ffd21f;--k:#14120b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(33px,4.6vw,52px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px;max-width:62ch}a{color:inherit}
+:focus-visible{outline:3px solid #1656d6;outline-offset:3px}
+.note{background:var(--k);color:#f6f1de;font-size:14px}.note p{margin:0;padding:9px 0;max-width:none}
+.top{background:var(--y);color:var(--k)}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding-block:16px}
+nav b{font-size:22px;font-stretch:118%;margin-inline-end:auto}nav b{display:flex;align-items:center;gap:10px}nav svg{width:38px}nav a{text-decoration:none;padding:10px 0;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:28px 60px}
+.hero p{font-size:19px;margin-top:18px}
+.go{display:inline-block;background:var(--k);color:#fff;font:700 17px Archivo,Arial,sans-serif;padding:15px 24px;border:0;border-radius:4px;text-decoration:none;cursor:pointer;min-height:48px}.go:hover{background:#3a3524}
+.amp{background:#17150f;color:#f3eeda;border:14px solid #050504;border-radius:3px;padding:14px 16px 10px}
+.frame{border:24px solid;border-color:#8a5a34 #6d4425 #5c381d #7b4e2b;box-shadow:0 0 0 1px #3f2612,0 18px 26px -10px #6b540099}.frame .amp{box-shadow:0 0 0 2px #3f2612}
+.amp header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}.amp header strong{margin-inline-end:auto;font-size:18px}
+.amp button{font:600 15px Archivo,Arial,sans-serif;color:#f3eeda;background:#363124;border:0;border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer}.amp button:hover{background:#4d4634}
+.scr{position:relative;aspect-ratio:1024/600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:100%}
+.amp .t{position:relative;padding:0;min-height:0;overflow:hidden;background:#363124;border-radius:4px}
+.t img,.room>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.t img{filter:grayscale(1) brightness(.6);transition:filter .25s}.t.on img{filter:none}.t:hover img{filter:grayscale(.6) brightness(.65)}.t.on:hover img{filter:brightness(1.1)}
+.t.on{box-shadow:0 0 0 3px var(--y)}
+.t span{position:absolute;inset-inline-end:7px;bottom:7px;display:none;background:var(--y);color:var(--k);border-radius:4px;padding:5px 6px}.t.on span{display:flex}.t svg{width:20px;height:20px}
+.amp :focus-visible{outline-color:#fff}
+.room{position:absolute;inset:0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.room[hidden],.tiles[hidden]{display:none}
+.bar{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:#100e08d9}
+.bar strong{font-size:19px;margin-inline-end:auto}.bar .src{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
+.amp .src button{padding:0 4px;font-size:14px}.amp .sel,.amp .sel:hover{background:var(--y);color:var(--k)}
+.vol{display:flex;gap:12px;align-items:center;width:100%;font-weight:600;font-size:15px}.vol input{flex:1;accent-color:var(--y);height:44px;margin:0}.vol output{width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.room.off>img{filter:grayscale(1) brightness(.5)}.room.off .low{display:none}
+.own{display:inline-flex;align-items:center;gap:0;background:#363124;border-radius:4px;min-height:44px;padding:0 14px;font-size:15px;cursor:pointer}.own:hover{background:#4d4634}.own:focus-within{outline:3px solid #fff;outline-offset:3px}
+.own input{position:absolute;opacity:0;width:1px;height:1px}
+.amp small{display:block;font-size:14px;color:#c9c1a5;padding-top:10px}
+section{padding-block:clamp(48px,7vw,84px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+ul{padding:0;margin:20px 0 0;list-style:none}li{padding:11px 0;border-top:1px solid var(--line)}
+.alt{background:var(--k);color:#f6f1de}.alt p{color:#d3cbb0}
+ol{counter-reset:s;list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+ol li{border:0;padding:0;counter-increment:s}ol li::before{content:counter(s);display:block;font:800 52px/1 Archivo,Arial,sans-serif;font-stretch:125%;color:var(--y);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:start;padding:13px 14px 13px 0;border-top:1px solid var(--line);vertical-align:top}th{font-size:15px;color:var(--soft)}
+.price{background:var(--y);color:var(--k)}.price .two>div{border-top:4px solid var(--k);padding-top:18px}
+.amt{font-size:60px;font-weight:800;font-stretch:118%;line-height:1;margin:8px 0 14px}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:19px;padding:17px 0}details p{padding-bottom:8px}
+form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600;font-size:16px}
+form input,form select,form textarea{font:16px Archivo,Arial,sans-serif;padding:12px;min-height:48px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+form .go{background:var(--red);color:light-dark(#fff,#16140d);justify-self:start}
+#msg{font-weight:700;margin:0}
+footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){nav b{width:100%}.amp{padding:10px;border-width:8px}.frame{border-width:14px}.scr{aspect-ratio:5/6}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.bar .src{grid-template-columns:repeat(3,minmax(0,1fr))}ol{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:700}}
+.credit{font-size:13px;margin-top:10px}.box img{border-radius:6px;background:light-dark(transparent,#e9e3cb);width:100%;height:auto;display:block}.box .two{align-items:center}.box figcaption{font-size:14px;color:var(--soft);margin-top:10px}.box figure{margin:0}.foot{display:flex;gap:16px;align-items:flex-start}.foot svg{width:44px;flex:none;border-radius:6px;outline:1px solid var(--line)}
+</style></head><body>
+<div class="note"><div class="in"><p>First orders are open. ZoneRevive is still in testing, so you pay nothing until we confirm your system fits and give you a ship date.</p></div></div>
+<div class="top"><div class="in">
+<nav><b><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#14120b"/><path fill="#ffd21f" d="M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z"/></svg>ZoneRevive</b><a href="#does">What it does</a><a href="#fit">Will it fit?</a><a href="#price">Price</a><a href="#order">Order</a></nav>
+<div class="hero"><div>
+<h1>Your home controller died. Your Russound CAV6.6 didn’t.</h1>
+<p>ZoneRevive plugs into the amplifier’s RS‑232 port, where the old ELAN or other controller used to connect. Tap the picture of a room on the 9 inch touch display, or on any phone in the house, and choose what plays there. The amplifier, speakers and wiring stay.</p>
+<p><strong>Compatible with Ring doorbells and cameras.</strong> <a href="#ring">See how</a></p><a class="go" href="#order">Order for $699</a></div>
+<div class="frame"><div class="amp" aria-label="Demo of the control screen, one picture for each of six rooms">
+<header><strong>Tap a room</strong><button id="allon" type="button">All on</button><button id="alloff" type="button">All off</button></header>
+<div class="scr"><div class="tiles" id="zones"></div>
+<div class="room" id="room" hidden><img id="big" alt=""><div class="bar"><button id="back" type="button">Back</button><strong id="rn"></strong><label class="own">Use your picture<input type="file" id="pic" accept="image/*"></label><button id="pw" type="button"></button></div>
+<div class="bar low"><div class="src" id="src"></div><label class="vol">Volume<input type="range" id="vol" min="0" max="60" step="2"><output id="vo"></output></label></div></div></div>
+<small id="say" role="status">Demo with sample rooms. Rooms in color are playing. Tap one, then put in a picture of your own.</small></div></div>
+</div></div></div>
+
+<section class="box" style="padding-bottom:0"><div class="in two">
+<figure><img src="box.webp" width="1200" height="804" alt="Small black box with a yellow ZoneRevive lid, an RS‑232 opening on the front and a screw tab on the side"><figcaption>Computer picture of the case design, not a photo.</figcaption></figure>
+<div><h2>One small box behind the amplifier, one screen where you want it</h2><p style="margin-top:16px">It measures 4.9 by 3.5 by 1.4 inches and has two screw tabs, so it can sit on the shelf or mount inside the rack. One cable goes to the CAV6.6 and one to USB power.</p><p>The 9 inch display talks to the box over your Wi-Fi. It comes in a picture frame and only needs a USB power outlet, so it can sit in the kitchen while the amplifier stays in the closet.</p></div>
+</div></section>
+
+<section id="does"><div class="in two">
+<div><h2>What it’s built to do</h2><ul>
+<li>A framed 9 inch touch display, plus control from any phone</li><li>Six pictures, one for each room. Tap the room you want</li><li>Your own photos, so the screen looks like your house</li><li>Turn each room on or off, or all six at once</li><li>Pick any of the six sources for each room</li><li>Your own names for every room and source</li><li>Volume, bass, treble, balance and loudness</li><li>Internet radio and music from an SD card, played through the amplifier</li><li>Bluetooth from any phone, with the adapter in the box. It plugs into one of the amplifier’s RCA inputs</li><li>Your Ring doorbell chimes through the house speakers, then the music comes back</li>
+<li>Status read from the amplifier, so a change made at a wall keypad shows on the screen and on your phone</li><li>Works on your own Wi-Fi, with no account and no subscription</li></ul></div>
+<div><h2>What it won’t do</h2><ul>
+<li>It runs the music. It does not replace ELAN lighting, security, cameras or its old touchscreens</li><li>It doesn’t show Ring video. Keep using the Ring app for that</li><li>It can’t fix a CAV6.6 that has failed itself</li>
+<li>It has no Spotify or Apple Music app of its own. Play them from your phone over Bluetooth</li><li>It can’t share the RS‑232 port. The old controller has to be unplugged</li></ul></div>
+</div></section>
+
+<section class="alt"><div class="in"><h2>Hooking it up</h2>
+<ol><li><h3>Check the amplifier</h3><p>Turn a zone on from a wall keypad. If you hear music, the CAV6.6 is fine.</p></li>
+<li><h3>Swap the plug</h3><p>Unplug the old controller’s RS‑232 cable from the CAV6.6 and connect ZoneRevive with the cable in the box.</p></li>
+<li><h3>Join its Wi-Fi</h3><p>Power it by USB. Connect your phone to the network printed on the label.</p></li>
+<li><h3>Turn on the display</h3><p>Add both to your home Wi-Fi. Take a picture of each room with your phone and it becomes that room’s button.</p></li></ol></div></section>
+
+<section id="fit"><div class="in"><h2>Will it work with your system?</h2>
+<table class="stack"><thead><tr><th>Your amplifier</th><th>Fit</th><th>Why</th></tr></thead><tbody>
+<tr><td>Russound CAV6.6</td><td>Built for it, now in testing</td><td>Six zones, six sources, RS‑232 port</td></tr>
+<tr><td>Russound CAM6.6, CAA66</td><td>Not confirmed yet</td><td>Same RNET control language, but not tested. Tell us if you have one</td></tr>
+<tr><td>Russound MCA series</td><td>No need</td><td>Those work with Russound’s own app</td></tr>
+<tr><td>ELAN amplifiers</td><td>No</td><td>They use a different control language</td></tr></tbody></table></div></section>
+
+<section id="price" class="price"><div class="in"><h2>One price, screen included</h2><div class="two" style="margin-top:32px"><div><h3>Controller and framed 9 inch display</h3><div class="amt">$699</div><p>Paid once, with no subscription. You pay after we confirm the fit and the ship date, not when you order.</p><a class="go" href="#order">Order for $699</a></div><div><h3>What’s in the box</h3><p>The controller in its case, a framed 9 inch touch display, power supplies for both, a Bluetooth to RCA adapter, the RS‑232 cable and a one-page guide. It comes with a 2-year warranty and a 30-day return.</p></div></div></div></div></section>
+
+<section><div class="in two"><h2>Before you ask</h2><div>
+<details open><summary>Is the amplifier dead, or the controller?</summary><p>If wall keypads still turn zones on and music plays, the amplifier works and the controller or its cable is the problem. If the CAV6.6 won’t power on, ZoneRevive won’t help.</p></details>
+<details id="ring" open><summary>How does it work with Ring?</summary><p>When someone presses a Ring doorbell, a chime plays in the rooms you choose. Motion on a Ring camera can set off the same chime. The link runs through Home Assistant, a free home automation program on its own small computer, which is not included. We are still testing this part.</p></details>
+<details><summary>How far does Bluetooth reach?</summary><p>Usually about 30 feet from the amplifier, and less through walls. It uses one of the six source inputs, and one phone plays at a time. Internet radio, the SD card and the room controls work over Wi-Fi, so they don’t have that limit.</p></details>
+<details><summary>Was the CAV6.6 recalled?</summary><p>Some were. About 1,200 units sold from May to September 2003 can short-circuit and overheat. The affected serial numbers run from 03141500000000 to 03281500000500, on the back panel. Read the <a href="https://www.cpsc.gov/Recalls/2004/CPSC-Russound-Inc-Announce-Recall-to-Repair-Audio-Video-ControllerAmplifiers-">safety notice</a> before you put any money into an older unit.</p></details>
+<details><summary>Do my wall keypads still work?</summary><p>Russound keypads wired to the amplifier keep working. Keypads and touchscreens that belonged to the old controller do not.</p></details>
+<details><summary>Why not buy a used ELAN controller?</summary><p>You can, and they’re cheap. Then a dealer usually has to load and program it. ZoneRevive needs no programming.</p></details></div></div></section>
+
+<section id="order" style="padding-top:0"><div class="in two"><div><h2>Order yours for $699</h2><p style="margin-top:16px">No payment now. Tell us what you have. We’ll check that it fits, then email you a ship date and how to pay. You can cancel any time before you pay.</p><p>ZoneRevive hasn’t finished testing on a CAV6.6 yet, and we won’t ship until it has.</p><p>We use your email only to answer you about ZoneRevive.</p></div>
+<form id="f" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="83bec29a-d299-4fc5-9b81-f709c101b5b3"><input type="hidden" name="subject" value="New ZoneRevive order request, $699"><input type="hidden" name="from_name" value="zonerevive.com"><input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"><label for="na">Name<input id="na" name="name" required autocomplete="name"></label>
+<label for="em">Email<input id="em" name="email" type="email" required autocomplete="email"></label>
+<label for="mo">Amplifier model<select id="mo" name="amplifier"><option>CAV6.6</option><option>CAM6.6</option><option>CAA66</option><option>Not sure</option></select></label>
+<label for="who">You are<select id="who" name="customer_type"><option>The homeowner</option><option>An installer or dealer</option></select></label>
+<label for="wh">What stopped working?<textarea id="wh" name="what_stopped_working" rows="3"></textarea></label>
+<button class="go" id="send">Send my order</button><p id="msg" role="status"></p></form></div></section>
+<footer><div class="in foot"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#14120b"/><path fill="#ffd21f" d="M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z"/></svg><p>ZoneRevive is an independent product. It is not made, endorsed or supported by Russound, ELAN or Ring. Those names belong to their owners and are used here only to describe compatibility.<br>Sample room photos, cropped, from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/pointnshoot/718427369">living room</a> by pointnshoot, <a href="https://www.flickr.com/photos/81837064@N02/14957486008">kitchen</a> by satellite98, <a href="https://www.flickr.com/photos/59265321@N03/5557992082">dining room</a> by Design Build Love, <a href="https://www.flickr.com/photos/megrobertson/8375509472/">bedroom</a> by Megan Robertson, <a href="https://www.flickr.com/photos/simbe/3389795020">office</a> by Simbe90, <a href="https://www.flickr.com/photos/santaclarita/14287073381">patio</a> by Mark Bolender.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),src=['Tuner','CD changer','DVD','Cable box','Bluetooth','Aux'];
+const zs=[['Living room',1,1,34],['Kitchen',1,5,26],['Dining room',0,2,20],['Bedroom',0,5,18],['Office',0,5,22],['Patio',1,1,30]].map((z,i)=>({n:z[0],on:z[1],s:z[2],v:z[3],p:`r${i+1}.webp`}));
+let cur=-1;const say=x=>$('say').textContent=x;
+$('zones').innerHTML=zs.map((z,i)=>`<button type="button" class="t" id="t${i}"><img src="${z.p}" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span></button>`).join('');
+$('src').innerHTML=src.map((s,j)=>`<button type="button" id="c${j}">${s}</button>`).join('');
+const draw=()=>{zs.forEach((z,i)=>{const b=$('t'+i);b.className='t'+(z.on?' on':'');b.firstChild.src=z.p;b.setAttribute('aria-label',z.n+(z.on?', playing '+src[z.s-1]:', off'))});
+const z=zs[cur];$('zones').hidden=!!z;$('room').hidden=!z;if(!z)return;$('room').className='room'+(z.on?'':' off');$('big').src=z.p;$('big').alt=z.n;$('rn').textContent=z.n;$('pw').textContent=z.on?'Turn off':'Turn on';$('pw').className=z.on?'':'sel';$('vol').value=$('vo').textContent=z.v;src.forEach((s,j)=>{$('c'+j).className=j+1===z.s?'sel':'';$('c'+j).setAttribute('aria-pressed',j+1===z.s)})};
+zs.forEach((z,i)=>$('t'+i).onclick=()=>{cur=i;draw();$('back').focus({preventScroll:true});say(z.n+(z.on?' is playing '+src[z.s-1]+'.':' is off. Turn it on to play music there.'))});
+$('back').onclick=()=>{const i=cur;cur=-1;draw();$('t'+i).focus({preventScroll:true});say('Rooms in color are playing. Tap one to change it.')};
+$('pw').onclick=()=>{const z=zs[cur];z.on=z.on?0:1;draw();say(z.n+(z.on?' is on.':' is off.'))};
+src.forEach((s,j)=>$('c'+j).onclick=()=>{zs[cur].s=j+1;draw();say(zs[cur].n+' is playing '+s+'.')});
+$('vol').oninput=e=>{zs[cur].v=+e.target.value;$('vo').textContent=e.target.value};
+$('pic').onchange=e=>{const f=e.target.files[0],z=zs[cur];if(!f)return;const r=new FileReader;r.onload=()=>{const m=new Image;m.onload=()=>{const k=Math.min(1,1024/m.width),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);z.p=c.toDataURL('image/jpeg',.85);draw();say('That is your '+z.n.toLowerCase()+' now. The picture stays on this device.')};m.onerror=()=>say('That file did not open as a picture. Try a JPG or PNG.');m.src=r.result};r.readAsDataURL(f);e.target.value=''};
+$('allon').onclick=()=>{zs.forEach(z=>z.on=1);draw();say('All six rooms are on.')};
+$('alloff').onclick=()=>{zs.forEach(z=>z.on=0);draw();say('All six rooms are off.')};draw();
+$('f').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('send'),m=$('msg');b.disabled=true;m.textContent='Sending…';
+try{const q=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),d=await q.json();if(!q.ok||!d.success)throw 0;f.reset();m.textContent='Order received, nothing charged. We’ll email you about the fit and the ship date.'}
+catch{m.textContent='That didn’t go through. Check your connection and press the button again.'}b.disabled=false};
+}</script>
+</body></html>

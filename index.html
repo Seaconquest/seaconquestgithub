@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<script src="/consent.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZoneRevive: new controls for a Russound CAV6.6</title>
 <link rel="canonical" href="https://zonerevive.com/">
@@ -129,7 +130,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:14px;c
 <label for="who">You are<select id="who" name="customer_type"><option>The homeowner</option><option>An installer or dealer</option></select></label>
 <label for="wh">What stopped working?<textarea id="wh" name="what_stopped_working" rows="3"></textarea></label>
 <button class="go" id="send">Send my order</button><p id="msg" role="status"></p></form></div></section>
-<footer><div class="in foot"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#14120b"/><path fill="#ffd21f" d="M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z"/></svg><p>ZoneRevive is an independent product. It is not made, endorsed or supported by Russound, ELAN or Ring. Those names belong to their owners and are used here only to describe compatibility.<br>Sample room photos, cropped, from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/pointnshoot/718427369">living room</a> by pointnshoot, <a href="https://www.flickr.com/photos/81837064@N02/14957486008">kitchen</a> by satellite98, <a href="https://www.flickr.com/photos/59265321@N03/5557992082">dining room</a> by Design Build Love, <a href="https://www.flickr.com/photos/megrobertson/8375509472/">bedroom</a> by Megan Robertson, <a href="https://www.flickr.com/photos/simbe/3389795020">office</a> by Simbe90, <a href="https://www.flickr.com/photos/santaclarita/14287073381">patio</a> by Mark Bolender.</p></div></footer>
+<footer><div class="in foot"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#14120b"/><path fill="#ffd21f" d="M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z"/></svg><p>ZoneRevive is an independent product. It is not made, endorsed or supported by Russound, ELAN or Ring. Those names belong to their owners and are used here only to describe compatibility.<br>Sample room photos, cropped, from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/pointnshoot/718427369">living room</a> by pointnshoot, <a href="https://www.flickr.com/photos/81837064@N02/14957486008">kitchen</a> by satellite98, <a href="https://www.flickr.com/photos/59265321@N03/5557992082">dining room</a> by Design Build Love, <a href="https://www.flickr.com/photos/megrobertson/8375509472/">bedroom</a> by Megan Robertson, <a href="https://www.flickr.com/photos/simbe/3389795020">office</a> by Simbe90, <a href="https://www.flickr.com/photos/santaclarita/14287073381">patio</a> by Mark Bolender.<br><span class="fnav"><a href="/privacy-policy">Privacy</a> </span></p></div></footer>
 <script>{
 const $=i=>document.getElementById(i),src=['Tuner','CD changer','DVD','Cable box','Bluetooth','Aux'];
 const zs=[['Living room',1,1,34],['Kitchen',1,5,26],['Dining room',0,2,20],['Bedroom',0,5,18],['Office',0,5,22],['Patio',1,1,30]].map((z,i)=>({n:z[0],on:z[1],s:z[2],v:z[3],p:`r${i+1}.webp`}));
@@ -147,7 +148,7 @@ $('pic').onchange=e=>{const f=e.target.files[0],z=zs[cur];if(!f)return;const r=n
 $('allon').onclick=()=>{zs.forEach(z=>z.on=1);draw();say('All six rooms are on.')};
 $('alloff').onclick=()=>{zs.forEach(z=>z.on=0);draw();say('All six rooms are off.')};draw();
 $('f').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('send'),m=$('msg');b.disabled=true;m.textContent='Sending…';
-try{const q=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),d=await q.json();if(!q.ok||!d.success)throw 0;f.reset();m.textContent='Order received, nothing charged. We’ll email you about the fit and the ship date.'}
+try{const q=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),d=await q.json();if(!q.ok||!d.success)throw 0;f.reset();if(window.gtag)gtag('event','generate_lead');m.textContent='Order received, nothing charged. We’ll email you about the fit and the ship date.'}
 catch{m.textContent='That didn’t go through. Check your connection and press the button again.'}b.disabled=false};
 }</script>
 </body></html>

@@ -66,3 +66,5 @@ nav .thp button,.skins button{display:flex;align-items:center;gap:12px;text-alig
 @media(max-width:560px){.pane .tone{grid-template-columns:minmax(0,1fr)}.note .in p{line-height:1.7}}
 @media(max-width:380px){.frame{border-width:9px}.amp{border-width:5px;padding:8px}.amp header{gap:5px}.scr{aspect-ratio:5/8.4}.room .bar{padding:7px;gap:6px}.room>.bar:not(.low){flex-wrap:nowrap}.room .bar strong{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.room .src{gap:5px}.amp .src button{font-size:13px;overflow-wrap:anywhere;line-height:1.1}.room .pl{flex-wrap:wrap;gap:6px}.room .pl #trk{flex-basis:100%;order:-1}.amp .zn{font-size:13px}.dial .mid b{font-size:clamp(30px,24cqmin,60px)}.dial .mid{padding-bottom:18%}.amp small{min-height:calc(4.2em + 10px)}.amp .pm button{width:44px}}
 .opt[hidden]{display:none}@media(min-width:561px){.pane .tone{column-gap:24px}}@media(max-width:380px){.amp .src button{padding:0 1px;font-size:12.5px;overflow-wrap:normal}}
+/* every screen that isn't in the first boxes says so for as long as it is open */
+ .amp.onhx #say::before,.amp.oncam #say::before{content:"In design, sample data. ";font-weight:700;color:var(--a3)}

@@ -1,7 +1,7 @@
 // Solar, temperature, lights, profiles, themes and the "Try me" screen for the ZoneRevive demo.
 // Everything here is sample data that runs in the browser. Nothing is sent anywhere.
 (()=>{
-const D=window.demo,{$,say,zs,src,cam}=D,root=document.documentElement,hx=$('hx'),amp=$('amp');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,D=window.demo,{$,say,zs,src,cam}=D,root=document.documentElement,hx=$('hx'),amp=$('amp');
 const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
@@ -102,10 +102,10 @@ $('ps').onclick=()=>{const n=$('pn').value.trim();if(!n){say('Give it a name fir
 $('pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;let p=null;try{if(f.size<1e5)p=clean(JSON.parse(await f.text()))}catch{}p?keep(p):say('That file is not a ZoneRevive profile.')};say('A profile remembers rooms, lights, temperature, doorbell and theme.')};
 
 // ---- arriving: a paired car's Bluetooth is the key
-const AR=[['Turn on the kitchen and living room lights',1],['Play the radio in the kitchen',1],['Set downstairs to 72°',1],['Show the driveway',1]];let art=0;
-const back=()=>{clearTimeout(art);$('arrive').hidden=true};
+const AR=[['Turn on the kitchen and living room lights',1],['Play the radio in the kitchen',1],['Set downstairs to 72°',1],['Show the driveway',1]];let art=0,arw=0;
+const back=()=>{clearTimeout(art);clearTimeout(arw);$('arrive').hidden=true};
 const drive=()=>{shut(true);D.rooms();const done=[];if(AR[0][1]){[0,1].forEach(i=>{L[i].on=1;L[i].v=Math.max(L[i].v,75)});done.push('lights on')}if(AR[1][1]){const k=zs[1];k.on=1;k.s=4;k.v=26;D.share(k);D.reset();D.draw();done.push('radio in the kitchen')}if(AR[2][1]){TZ[0].set=72;done.push('downstairs to 72°')}
-const t=done.length?done.join(', '):'nothing to change',msg=t[0].toUpperCase()+t.slice(1)+'.';back();if(AR[3][1]){cam.go(1);$('arw').textContent='Welcome home';$('ars').textContent='Your car is in the driveway. '+msg;$('arrive').hidden=false;$('arok').focus({preventScroll:true});art=setTimeout(()=>{back();if(cam.isOpen())cam.shut();if(document.activeElement===document.body)$('hme').focus({preventScroll:true});say('Welcome home. '+msg)},9000)}say('Your car connected. '+msg)};
+const t=done.length?done.join(', '):'nothing to change',msg=t[0].toUpperCase()+t.slice(1)+'.';back();if(AR[3][1]){cam.arrive();$('arw').textContent='Your car is pulling in';$('ars').textContent='The house heard its Bluetooth. '+msg;arw=setTimeout(()=>{$('arw').textContent='Welcome home';$('ars').textContent='Your car is in the driveway. '+msg},calm?0:6500);$('arrive').hidden=false;$('arok').focus({preventScroll:true});art=setTimeout(()=>{back();if(cam.isOpen())cam.shut();if(document.activeElement===document.body)$('hme').focus({preventScroll:true});say('Welcome home. '+msg)},calm?9000:14000)}say('Your car connected. '+msg)};
 $('arok').onclick=()=>{back();cam.shut();$('hme').focus({preventScroll:true})};['cb','cx','cam','ring','ring2','bopen'].forEach(i=>$(i).addEventListener('click',back));
 const meA=()=>{const b=body();b.innerHTML=`<p>In design: the box notices your car’s Bluetooth when it pulls in, and gets the house ready before you reach the door.</p><div class="two2">${AR.map((a,i)=>`<label class="tg"><input type="checkbox" data-a="${i}"${a[1]?' checked':''}><span>${a[0]}</span></label>`).join('')}</div><div class="btns" style="margin:0"><button type="button" class="on" id="drv">Drive up to the house</button></div>`;b.querySelectorAll('[data-a]').forEach(x=>x.onchange=()=>{AR[x.dataset.a][1]=x.checked?1:0});$('drv').onclick=drive;say('Choose what happens, then drive up.')};
 
@@ -130,7 +130,7 @@ D.smart={show,shut,sleep,bye,drive,skin};
 addEventListener('resize',()=>{if(open==='sol')paint()});
 
 // ---- "try these" buttons further down the page drive the real demo
-let tm=[];const later=(f,ms)=>tm.push(setTimeout(f,ms)),still=()=>{tm.forEach(clearTimeout);tm=[]},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TRY={drive,party:()=>{load(MADE[1]);show('lig',0);say('Party: every room plays, the lights change color and so does the theme.')},night:()=>{const o=L;show('lig',0);L=o;later(()=>{scene(4);zs.forEach(z=>z.on=0);D.reset();D.draw();if(open==='lig')show('lig',0);say('Good night. Music is off and one light stays low.')},900)},habits:()=>show('me',2),sun:()=>{now=5.5;show('sol',0);const go=()=>{if(open!=='sol'||tabs.sol||!$('tdr'))return;const r=$('tdr');r.value=+r.value+.25;r.dispatchEvent(new Event('input'));if(+r.value<21)later(go,calm?400:150)};later(go,900)}};
+let tm=[];const later=(f,ms)=>tm.push(setTimeout(f,ms)),still=()=>{tm.forEach(clearTimeout);tm=[]},TRY={drive,party:()=>{load(MADE[1]);show('lig',0);say('Party: every room plays, the lights change color and so does the theme.')},night:()=>{const o=L;show('lig',0);L=o;later(()=>{scene(4);zs.forEach(z=>z.on=0);D.reset();D.draw();if(open==='lig')show('lig',0);say('Good night. Music is off and one light stays low.')},900)},habits:()=>show('me',2),sun:()=>{now=5.5;show('sol',0);const go=()=>{if(open!=='sol'||tabs.sol||!$('tdr'))return;const r=$('tdr');r.value=+r.value+.25;r.dispatchEvent(new Event('input'));if(+r.value<21)later(go,calm?400:150)};later(go,900)}};
 document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{still();back();if(cam.isOpen())cam.shut();bye();D.rooms();shut(true);$('frame').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});later(TRY[b.dataset.try],calm?0:650)});amp.addEventListener('pointerdown',still,true);amp.addEventListener('keydown',still,true);
 
 // ---- options on the price: $100 each, the same boxes in the price list and the order form

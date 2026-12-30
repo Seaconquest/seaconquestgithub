@@ -57,3 +57,6 @@ nav .thp button,.skins button{display:flex;align-items:center;gap:12px;text-alig
 @media(max-width:860px){.hero{gap:0}.hero>div:first-child{display:contents}.hero h1{order:-2;margin-bottom:22px}.hero>div:last-child{order:-1;margin-bottom:10px}.hero .go{justify-self:start}}
 .amp .tabs{flex:1}.amp #done{flex:none}
 @media(max-width:560px){nav{row-gap:0;padding-bottom:8px}.band{min-height:min(118vh,980px)}}
+/* sound button and the hardware you can turn */
+.do #hear{display:inline-flex;align-items:center;gap:9px}.do #hear[aria-pressed=true]{outline:3px solid var(--k);outline-offset:3px}
+.tv{position:relative}.tv canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:calc(var(--rr) + 2px)}.tv canvas[hidden]{display:none}.can .tv{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.can .tv:active{cursor:grabbing}.tn{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:10px;font-weight:600;font-size:16px}.tn[hidden]{display:none}.tn input{flex:1 1 200px;max-width:340px;height:44px;margin:0;accent-color:var(--ink)}

@@ -5,10 +5,10 @@
 <title>ZoneRevive: new controls for a Russound CAV6.6</title>
 <link rel="canonical" href="https://zonerevive.com/">
 <meta property="og:title" content="Your home controller died. Your Russound CAV6.6 didn’t.">
-<meta property="og:description" content="A small box and a framed 9 inch touch display that give a Russound CAV6.6 its controls back. $699, first orders open.">
+<meta property="og:description" content="A small box and a framed 9 inch touch display that give a Russound CAV6.6 its controls back. $699, in testing, first orders open.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://zonerevive.com/"><meta property="og:image" content="https://zonerevive.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Control your Russound CAV6.6 from a 9 inch touch display or any phone when the ELAN or other home controller in front of it has died. Plugs into the RS‑232 port. Keeps your amplifier, speakers and wiring.">
+<meta name="description" content="Built to control a Russound CAV6.6 from a 9 inch touch display or any phone when the ELAN or other home controller in front of it has died. Plugs into the RS‑232 port. Keeps your amplifier, speakers and wiring.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%2314120b'/%3E%3Cpath fill='%23ffd21f' d='M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,7 @@ table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:start
 .price{background:var(--y);color:var(--k)}.price .two>div{border-top:4px solid var(--k);padding-top:18px}
 .amt{font-size:60px;font-weight:800;font-stretch:118%;line-height:1;margin:8px 0 14px}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:19px;padding:17px 0}details p{padding-bottom:8px}
+.fcc{border:3px solid var(--ink);border-radius:4px;padding:18px 20px 6px;margin-bottom:28px}.fcc p{margin-bottom:12px}
 form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600;font-size:16px}
 form input,form select,form textarea{font:16px Archivo,Arial,sans-serif;padding:12px;min-height:48px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
 form .go{background:var(--red);color:light-dark(#fff,#16140d);justify-self:start}
@@ -71,12 +72,12 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:14px;c
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:700}}
 .credit{font-size:13px;margin-top:10px}.box img{border-radius:6px;background:light-dark(transparent,#e9e3cb);width:100%;height:auto;display:block}.box .two{align-items:center}.box figcaption{font-size:14px;color:var(--soft);margin-top:10px}.box figure{margin:0}.foot{display:flex;gap:16px;align-items:flex-start}.foot svg{width:44px;flex:none;border-radius:6px;outline:1px solid var(--line)}
 </style></head><body>
-<div class="note"><div class="in"><p>First orders are open. ZoneRevive is still in testing, so you pay nothing until we confirm your system fits and give you a ship date.</p></div></div>
+<div class="note"><div class="in"><p>First orders are open. ZoneRevive is still in testing and hasn’t completed FCC authorization, so nothing ships yet and you pay nothing now. <a href="#fcc">Read this before you order</a>.</p></div></div>
 <div class="top"><div class="in">
 <nav><b><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#14120b"/><path fill="#ffd21f" d="M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z"/></svg>ZoneRevive</b><a href="#does">What it does</a><a href="#fit">Will it fit?</a><a href="#price">Price</a><a href="#order">Order</a></nav>
 <div class="hero"><div>
 <h1>Your home controller died. Your Russound CAV6.6 didn’t.</h1>
-<p>ZoneRevive plugs into the amplifier’s RS‑232 port, where the old ELAN or other controller used to connect. Tap the picture of a room on the 9 inch touch display, or on any phone in the house, and choose what plays there. The amplifier, speakers and wiring stay.</p>
+<p>ZoneRevive is built to plug into the amplifier’s RS‑232 port, where the old ELAN or other controller used to connect. Tap the picture of a room on the 9 inch touch display, or on any phone in the house, and choose what plays there. The amplifier, speakers and wiring stay.</p>
 <p><strong>Compatible with Ring doorbells and cameras.</strong> <a href="#ring">See how</a></p><a class="go" href="#order">Order for $699</a></div>
 <div class="frame"><div class="amp" aria-label="Demo of the control screen, one picture for each of six rooms">
 <header><strong>Tap a room</strong><button id="allon" type="button">All on</button><button id="alloff" type="button">All off</button></header>
@@ -108,28 +109,29 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:14px;c
 
 <section id="fit"><div class="in"><h2>Will it work with your system?</h2>
 <table class="stack"><thead><tr><th>Your amplifier</th><th>Fit</th><th>Why</th></tr></thead><tbody>
-<tr><td>Russound CAV6.6</td><td>Built for it, now in testing</td><td>Six zones, six sources, RS‑232 port</td></tr>
+<tr><td>Russound CAV6.6</td><td>Built for it, not yet run on a real one</td><td>Six zones, six sources, RS‑232 port</td></tr>
 <tr><td>Russound CAM6.6, CAA66</td><td>Not confirmed yet</td><td>Same RNET control language, but not tested. Tell us if you have one</td></tr>
 <tr><td>Russound MCA series</td><td>No need</td><td>Those work with Russound’s own app</td></tr>
 <tr><td>ELAN amplifiers</td><td>No</td><td>They use a different control language</td></tr></tbody></table></div></section>
 
-<section id="price" class="price"><div class="in"><h2>One price, screen included</h2><div class="two" style="margin-top:32px"><div><h3>Controller and framed 9 inch display</h3><div class="amt">$699</div><p>Paid once, with no subscription. You pay after we confirm the fit and the ship date, not when you order.</p><a class="go" href="#order">Order for $699</a></div><div><h3>What’s in the box</h3><p>The controller in its case, a framed 9 inch touch display, power supplies for both, a Bluetooth to RCA adapter, the RS‑232 cable and a one-page guide. It comes with a 2-year warranty and a 30-day return.</p></div></div></div></div></section>
+<section id="price" class="price"><div class="in"><h2>One price, screen included</h2><div class="two" style="margin-top:32px"><div><h3>Controller and framed 9 inch display</h3><div class="amt">$699</div><p>Paid once, with no subscription. You pay after we confirm the fit and the ship date, not when you order. Delivery depends on FCC authorization, which isn’t complete. <a href="#fcc">Details</a></p><a class="go" href="#order">Order for $699</a></div><div><h3>What’s in the box</h3><p>The controller in its case, a framed 9 inch touch display, power supplies for both, a Bluetooth to RCA adapter, the RS‑232 cable and a one-page guide. It comes with a 2-year warranty and a 30-day return.</p></div></div></div></div></section>
 
 <section><div class="in two"><h2>Before you ask</h2><div>
 <details open><summary>Is the amplifier dead, or the controller?</summary><p>If wall keypads still turn zones on and music plays, the amplifier works and the controller or its cable is the problem. If the CAV6.6 won’t power on, ZoneRevive won’t help.</p></details>
 <details id="ring" open><summary>How does it work with Ring?</summary><p>When someone presses a Ring doorbell, a chime plays in the rooms you choose. Motion on a Ring camera can set off the same chime. The link runs through Home Assistant, a free home automation program on its own small computer, which is not included. We are still testing this part.</p></details>
 <details><summary>How far does Bluetooth reach?</summary><p>Usually about 30 feet from the amplifier, and less through walls. It uses one of the six source inputs, and one phone plays at a time. Internet radio, the SD card and the room controls work over Wi-Fi, so they don’t have that limit.</p></details>
-<details><summary>Was the CAV6.6 recalled?</summary><p>Some were. About 1,200 units sold from May to September 2003 can short-circuit and overheat. The affected serial numbers run from 03141500000000 to 03281500000500, on the back panel. Read the <a href="https://www.cpsc.gov/Recalls/2004/CPSC-Russound-Inc-Announce-Recall-to-Repair-Audio-Video-ControllerAmplifiers-">safety notice</a> before you put any money into an older unit.</p></details>
+<details><summary>Was the CAV6.6 recalled?</summary><p>Some were. If yours may be one of them, unplug it first, then check the serial number on the back panel. About 1,200 units sold from May to September 2003 can short-circuit and overheat. The affected serial numbers run from 03141500000000 to 03281500000500. Read the <a href="https://www.cpsc.gov/Recalls/2004/CPSC-Russound-Inc-Announce-Recall-to-Repair-Audio-Video-ControllerAmplifiers-">safety notice</a> before you put any money into an older unit.</p></details>
 <details><summary>Do my wall keypads still work?</summary><p>Russound keypads wired to the amplifier keep working. Keypads and touchscreens that belonged to the old controller do not.</p></details>
 <details><summary>Why not buy a used ELAN controller?</summary><p>You can, and they’re cheap. Then a dealer usually has to load and program it. ZoneRevive needs no programming.</p></details></div></div></section>
 
-<section id="order" style="padding-top:0"><div class="in two"><div><h2>Order yours for $699</h2><p style="margin-top:16px">No payment now. Tell us what you have. We’ll check that it fits, then email you a ship date and how to pay. You can cancel any time before you pay.</p><p>ZoneRevive hasn’t finished testing on a CAV6.6 yet, and we won’t ship until it has.</p><p>We use your email only to answer you about ZoneRevive.</p></div>
+<section id="order" style="padding-top:0"><div class="in two"><div><h2>Order yours for $699</h2><p style="margin-top:16px">No payment now. Tell us what you have. We’ll check that it fits, then email you a ship date and how to pay. You can cancel any time before you pay.</p><p>ZoneRevive hasn’t run on a real CAV6.6 yet, and we won’t ship until it has passed testing on one.</p><p>We use your email only to answer you about ZoneRevive.</p></div>
+<div class="ord"><div class="fcc" id="fcc"><h3>Before you order: FCC notice</h3><p>ZoneRevive is subject to the rules of the Federal Communications Commission (FCC) and has not completed FCC equipment authorization. Delivery to you is conditional on successfully completing it. No unit ships before then.</p><p>FCC rules do not address the applicability of consumer protection, contractual or other provisions of federal or state law to this order.</p><p>If authorization is not completed, we will cancel your order, tell you by email and refund in full anything you have paid.</p></div>
 <form id="f" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="83bec29a-d299-4fc5-9b81-f709c101b5b3"><input type="hidden" name="subject" value="New ZoneRevive order request, $699"><input type="hidden" name="from_name" value="zonerevive.com"><input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"><label for="na">Name<input id="na" name="name" required autocomplete="name"></label>
 <label for="em">Email<input id="em" name="email" type="email" required autocomplete="email"></label>
 <label for="mo">Amplifier model<select id="mo" name="amplifier"><option>CAV6.6</option><option>CAM6.6</option><option>CAA66</option><option>Not sure</option></select></label>
 <label for="who">You are<select id="who" name="customer_type"><option>The homeowner</option><option>An installer or dealer</option></select></label>
 <label for="wh">What stopped working?<textarea id="wh" name="what_stopped_working" rows="3"></textarea></label>
-<button class="go" id="send">Send my order</button><p id="msg" role="status"></p></form></div></section>
+<button class="go" id="send">Send my order</button><p id="msg" role="status"></p></form></div></div></section>
 <footer><div class="in foot"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#14120b"/><path fill="#ffd21f" d="M20 15H48V32H20ZM52 15H80V32H52ZM57 36H80L63.6 48.5H40.6ZM36.4 51.5H59.4L43 64H20ZM20 68H48V85H20ZM52 68H80V85H52Z"/></svg><p>ZoneRevive is an independent product. It is not made, endorsed or supported by Russound, ELAN or Ring. Those names belong to their owners and are used here only to describe compatibility.<br>Sample room photos, cropped, from Flickr under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>: <a href="https://www.flickr.com/photos/pointnshoot/718427369">living room</a> by pointnshoot, <a href="https://www.flickr.com/photos/81837064@N02/14957486008">kitchen</a> by satellite98, <a href="https://www.flickr.com/photos/59265321@N03/5557992082">dining room</a> by Design Build Love, <a href="https://www.flickr.com/photos/megrobertson/8375509472/">bedroom</a> by Megan Robertson, <a href="https://www.flickr.com/photos/simbe/3389795020">office</a> by Simbe90, <a href="https://www.flickr.com/photos/santaclarita/14287073381">patio</a> by Mark Bolender.<br><span class="fnav"><a href="/privacy-policy">Privacy</a> </span></p></div></footer>
 <script>{
 const $=i=>document.getElementById(i),src=['Tuner','CD changer','DVD','Cable box','Bluetooth','Aux'];

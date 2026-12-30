@@ -2,7 +2,7 @@
 // You hear one room at a time: the room that is open, or the last one you touched, at that room's volume.
 (()=>{
 const D=window.demo,{$,say,zs,src}=D,btn=$('hear'),AC=window.AudioContext||window.webkitAudioContext;if(!btn)return;if(!AC){btn.hidden=true;return}
-let c=null,out,wet,duck,timer=0,on=false,step=0,next=0,last=-1,key='',ear=0,said='';
+let c=null,bs,tr,pn,out,wet,duck,timer=0,on=false,step=0,next=0,last=-1,key='',ear=0,said='';
 const f=n=>440*Math.pow(2,(n-69)/12),pick=(a,i)=>a[((i%a.length)+a.length)%a.length];
 const noise=()=>{const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};let nb;
 const note=(t,n,len,g,o={})=>{const e=c.createGain(),a=o.a??.008,q=c.createBiquadFilter();q.type='lowpass';q.frequency.setValueAtTime(o.cut||2400,t);if(o.cut2)q.frequency.exponentialRampToValueAtTime(o.cut2,t+len);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+a);e.gain.setTargetAtTime(g*(o.sus??.0001),t+a,len/3);e.gain.setTargetAtTime(0,t+len,.06);
@@ -20,17 +20,17 @@ const guitar=(ch,bpm)=>({bpm,play(s,b,t,d){const h=pick(ch,b),i=[0,,2,,3,,4,3,1,
 const LOCAL=[groove(soul,92,{soft:true}),swing(soul,132),guitar(pop,104),groove(sea,112,{w:'triangle'}),film(pop,76)],RADIO=[film(jazz,72),swing(jazz,126),guitar(sea,88)];
 const piece=z=>z.s===4?RADIO[D.pl.st%3]:z.s===6?LOCAL[D.pl.trk]:[film(sea,80),film(soul,96),groove(pop,118),0,guitar(soul,96)][z.s-1];
 const room=()=>{const i=D.cur();if(i>=0)return zs[i].on?i:-1;if(zs[ear].on)return ear;return zs.findIndex(z=>z.on)};
-const tick=()=>{const i=document.hidden?-1:room(),z=zs[i],quiet=!z||z.s===6&&!D.pl.on;out.gain.setTargetAtTime(quiet?0:Math.pow(z.v/60,1.4)*1.6,c.currentTime,.05);if(i>=0)ear=i;
+const tick=()=>{const i=document.hidden?-1:room(),z=zs[i],quiet=!z||z.s===6&&!D.pl.on;out.gain.setTargetAtTime(quiet?0:Math.pow(z.v/60,1.4)*2.2,c.currentTime,.05);if(i>=0)ear=i;if(z){const now=c.currentTime,l=z.ld?Math.max(0,1-z.v/45):0;bs.gain.setTargetAtTime((z.tb||0)*1.2+l*9,now,.05);tr.gain.setTargetAtTime((z.tt||0)*1.2+l*4,now,.05);pn.pan.setTargetAtTime((z.tl||0)/10,now,.05)}
 const line=quiet?'':z.n;if(line!==said){said=line;$('hearw').textContent=line?'Playing: '+line:'Sound is on'}
 if(quiet){next=0;return}const k=[z.s,D.pl.st,D.pl.trk].join(),p=(k!==key&&(step=0,next=0),key=k,piece(z)),d=60/p.bpm/4;if(next<c.currentTime)next=c.currentTime+.06;while(next<c.currentTime+.24){const s=step%16;p.play(s,(step/16|0)%4,next+(s%4===2?d*(p.sw||0)*2:0),d);next+=d;step++}};
 const start=()=>{if(!c){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}c=new AC;nb=noise();duck=c.createGain();out=c.createGain();out.gain.value=0;wet=c.createConvolver();const L=c.sampleRate*1.8|0,ir=c.createBuffer(2,L,c.sampleRate);for(let h=0;h<2;h++){const q=ir.getChannelData(h);for(let i=0;i<L;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.8)}wet.buffer=ir;const lim=c.createDynamicsCompressor(),wg=c.createGain();wg.gain.value=.35;
 // reverb follows the room volume too
-const send=wet;wet=c.createGain();const follow=c.createGain();wet.connect(send).connect(wg).connect(follow).connect(duck);out.connect(duck);duck.connect(lim).connect(c.destination);start.f=follow}c.resume();clearInterval(timer);timer=setInterval(()=>{tick();start.f.gain.setTargetAtTime(out.gain.value,c.currentTime,.05)},60)};
+const send=wet;wet=c.createGain();const follow=c.createGain();wet.connect(send).connect(wg).connect(follow).connect(duck);bs=c.createBiquadFilter();bs.type='lowshelf';bs.frequency.value=180;tr=c.createBiquadFilter();tr.type='highshelf';tr.frequency.value=3200;pn=c.createStereoPanner();out.connect(bs).connect(tr).connect(pn).connect(duck);duck.connect(lim).connect(c.destination);start.f=follow}c.resume();clearInterval(timer);timer=setInterval(()=>{tick();start.f.gain.setTargetAtTime(out.gain.value,c.currentTime,.05)},60)};
 const set=v=>{on=v;btn.setAttribute('aria-pressed',v);if(v){D.smart.bye();start();const i=room();$('hearw').textContent='Sound is on';said='-';if(i<0)say('Sound is on. Turn on a room to hear it.');else say('You hear the '+zs[i].n.toLowerCase()+'. Open another room, or move the volume. This is sample music.')}else{clearInterval(timer);out.gain.setTargetAtTime(0,c.currentTime,.05);start.f.gain.setTargetAtTime(0,c.currentTime,.05);$('hearw').textContent='Hear the music';setTimeout(()=>on||c.suspend(),500)}};
 btn.onclick=()=>set(!on);
 $('zones').addEventListener('click',e=>{const b=e.target.closest('.spk,.go2');if(b)ear=+b.id.slice(1)},true);
 // the doorbell takes over, then the music comes back
-['ring','ring2'].forEach(i=>$(i).addEventListener('click',()=>{if(!on||$('bell').value==='0')return;duck.gain.cancelScheduledValues(c.currentTime);duck.gain.setTargetAtTime(0,c.currentTime,.04);duck.gain.setTargetAtTime(1,c.currentTime+5.2,.5)}));
+['ring','ring2'].forEach(i=>$(i).addEventListener('click',()=>{if(!on||$('bell').value==='0')return;duck.gain.cancelScheduledValues(c.currentTime);duck.gain.setTargetAtTime(0,c.currentTime,.04);duck.gain.setTargetAtTime(1,c.currentTime+([3.4,6.6,4.6,2.2,3.6][$('snd').value]||8.2),.5)}));
 $('rok').addEventListener('click',()=>{if(on){duck.gain.cancelScheduledValues(c.currentTime);duck.gain.setTargetAtTime(1,c.currentTime,.3)}});
 D.sound={get on(){return on},get level(){return c?out.gain.value:0},get ear(){return ear},node:()=>duck,ctx:()=>c,PIECES:()=>[film(sea,80),film(soul,96),groove(pop,118),guitar(soul,96),...RADIO,...LOCAL]};
 })();

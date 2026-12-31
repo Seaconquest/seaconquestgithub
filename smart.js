@@ -8,7 +8,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 const clock=h=>{h=((h%24)+24)%24;let m=Math.round(h%1*60),H=Math.floor(h);if(m===60){m=0;H++}return(H%12||12)+':'+String(m).padStart(2,'0')+(H%24<12?' AM':' PM')};
 
 // ---- themes
-const SK={original:['Original','Yellow and walnut','#ffd21f','#17150f','#7b4e2b'],harbor:['Harbor','Sea glass and white','#7ddcd3','#0a1d25','#dfe5e6','Outfit:wght@400..800'],orchard:['Orchard','Leaf green and oak','#c7d977','#14200f','#c49d68','Zilla+Slab:wght@400;600;700'],sunset:['Sunset','Coral and dark cherry','#ff9d76','#241024','#4a2230','Bricolage+Grotesque:wght@400..800'],linen:['Linen','Light screen, soft blue','#b9d0ee','#f6f2ea','#cfc9bd','Newsreader:wght@400..800']};
+const SK={original:['Original','Yellow and walnut','#ffd21f','#17150f','#7b4e2b'],harbor:['Harbor','Sea glass and white','#7ddcd3','#0a1d25','#dfe5e6','Outfit:wght@400..800'],orchard:['Orchard','Leaf green and oak','#c7d977','#14200f','#c49d68','Zilla+Slab:wght@400;600;700'],sunset:['Sunset','Coral and dark cherry','#ff9d76','#241024','#4a2230','Bricolage+Grotesque:wght@400..800'],linen:['Linen','Light screen, soft slate','#c5ced2','#f6f2ea','#cfc9bd','Newsreader:wght@400..800']};
 const skinName=()=>SK[root.dataset.skin]?root.dataset.skin:'original';
 // a theme that a sample profile brings along is borrowed: it goes back when the demo rests, and it isn't remembered
 let chosen=skinName(),borrowed=false;const skin=(k,quiet,lend)=>{if(!SK[k])k='original';root.dataset.skin=k;borrowed=!!lend;if(!lend){chosen=k;try{localStorage.setItem('zr-skin',k)}catch{}}
@@ -20,15 +20,18 @@ $('thb').onclick=()=>thm($('thp').hidden);addEventListener('click',e=>{if(!e.tar
 
 // ---- panel frame
 let open='',tabs={sol:0,tem:0,lig:0,me:0};
-const PN={sol:['Solar',['Now','Today','Battery']],tem:['Temperature',['Now','Schedule']],lig:['Lights',['Rooms','Scenes','Color']],me:['You',['Profiles','Arriving','Habits']]},BT={sol:'hsol',tem:'htem',lig:'hlig',me:'hme'};
+const PN={sol:['Solar',['Now','Today','Battery']],tem:['Climate',['Now','Schedule']],lig:['Lights',['Rooms','Scenes','Color']],me:['You',['Profiles','Arriving','Habits']]},BT={sol:'hsol',tem:'htem',lig:'hlig',me:'hme'};
 const body=()=>hx.querySelector('.bd');
-const frame=()=>{const [t,ts]=PN[open];hx.innerHTML=`<div class="hd"><button type="button" class="ic" data-x title="Back to all rooms" aria-label="Back to all rooms">${$('back').innerHTML}</button><strong>${t}</strong>${ts.map((n,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===tabs[open]}">${n}</button>`).join('')}</div><div class="bd"></div>`;
-hx.querySelector('[data-x]').onclick=()=>{const b=BT[open];shut();$(b).focus({preventScroll:true})};hx.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tabs[open]=+b.dataset.t;show(open);hx.querySelector(`[data-t="${b.dataset.t}"]`).focus({preventScroll:true})})};
+const frame=()=>{const [t,ts]=PN[open];hx.innerHTML=`<div class="hd"><button type="button" class="tom" data-x>${$('back').innerHTML}Music</button><strong>${t}</strong>${ts.map((n,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===tabs[open]}">${n}</button>`).join('')}</div><div class="bd"></div>`;
+hx.querySelector('[data-x]').onclick=music;hx.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tabs[open]=+b.dataset.t;show(open);hx.querySelector(`[data-t="${b.dataset.t}"]`).focus({preventScroll:true})})};
 const show=(k,t)=>{if(cam.isOpen())cam.shut();bye();if(t!=null)tabs[k]=t;open=k;hx.hidden=false;amp.classList.add('onhx');for(const q in BT)$(BT[q]).setAttribute('aria-pressed',q===k);['zones','room','set'].forEach(x=>$(x).inert=true);frame();VIEW[k][tabs[k]]()};
 const shut=quiet=>{if(!open)return;open='';hx.hidden=true;hx.innerHTML='';amp.classList.remove('onhx');for(const q in BT)$(BT[q]).setAttribute('aria-pressed',false);['zones','room','set'].forEach(x=>$(x).inert=cam.isOpen());if(!quiet)say(D.home)};
 for(const k in BT)$(BT[k]).onclick=()=>open===k?shut():show(k);
 $('cam').addEventListener('click',()=>shut(true),true);['ring2','bopen'].forEach(i=>$(i).addEventListener('click',()=>{bye();shut(true)},true));
 const paint=()=>open&&show(open);
+// the way back: one Music button that is always in the same place, and one inside every other screen
+function music(){back();if(cam.isOpen())cam.shut();shut(true);D.rooms();$('mus').focus({preventScroll:true});say('Back to the music. '+D.home)}
+$('mus').onclick=$('cmus').onclick=music;new MutationObserver(()=>$('mus').setAttribute('aria-pressed',!amp.classList.contains('onhx')&&!amp.classList.contains('oncam'))).observe(amp,{attributes:true,attributeFilter:['class']});
 
 // ---- solar: a small model of one sunny day
 let now=Math.min(20.5,Math.max(6.5,new Date().getHours()+new Date().getMinutes()/60)),reserve=20,mode='save',pump=true;const CAP=13.5,N=96;
@@ -51,7 +54,7 @@ $('sky').style.background=`linear-gradient(${c[0]},${c[1]})`;const lab=(p,a,b_,o
 $('sky').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${nowTip(x)} Battery at ${Math.round(x.c*100)} percent.">${k>0&&k<1?`<circle cx="${sx}" cy="${sy}" r="46" fill="#ffd98a30"/><circle cx="${sx}" cy="${sy}" r="24" fill="#ffd98a90"/>`:''}${line(P.s,P.h,x.s,'#ffd84d')}${line(P.b,P.h,-x.b,'#7ff0b0')}${line(P.g,P.h,x.g,x.g>0?'#ff9b8a':'#8fd0ff')}${node(P.s,r,IC.s,'','#ffd84d')}${node(P.h,r,IC.h,'','#fff')}${node(P.b,r,IC.b,'','#7ff0b0')}${node(P.g,r,IC.g,'',x.g>0?'#ff9b8a':'#8fd0ff')}${side(P.s,'Solar',kw(x.s))}${nar?side(P.h,'Home',kw(x.u)):lab(P.h,'Home',kw(x.u))}${lab(P.b,x.b>.05?'Charging':x.b<-.05?'In use':'Battery',Math.round(x.c*100)+'%')}${lab(P.g,x.g<-.05?'To grid':'From grid',kw(x.g))}</svg>`;$('tdo').textContent=clock(now);return x};
 $('tdr').value=now;$('tdr').oninput=e=>{now=+e.target.value;say(nowTip(draw()))};say(nowTip(draw())+' Slide the time to see the day.')};
 const solDay=()=>{const d=day(),b=body(),W=b.clientWidth,H=Math.max(104,Math.min(170,b.clientHeight-(W<430?210:158))),q=k=>d.reduce((a,x)=>a+Math.max(0,k(x))/4,0),X=t=>6+t/24*(W-12),Y=v=>H-20-v/8*(H-26),area=(f,c,o)=>`<path d="M${X(0)} ${Y(0)}${d.map(x=>'L'+X(x.t).toFixed(1)+' '+Y(f(x)).toFixed(1)).join('')}L${X(23.75)} ${Y(0)}Z" fill="${c}" fill-opacity="${o}"/>`;
-const light=skinName()==='linen',cs=light?'#c98a00':'#ffcf3f',cu=light?'#1d4f91':'#7fc4ff';
+const light=skinName()==='linen',cs=light?'#c98a00':'#ffcf3f',cu=light?'#36525f':'#7fc4ff';
 b.innerHTML=`<div class="sum"><div><b>${kwh(q(x=>x.s))}</b>made by the roof</div><div><b>${kwh(q(x=>x.u))}</b>used at home</div><div><b>${kwh(q(x=>x.g))}</b>from the grid</div><div><b>${kwh(q(x=>-x.g))}</b>sent to the grid</div></div><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Solar made and power used through the day">${area(x=>x.s,cs,.85)}<path d="M${d.map(x=>X(x.t).toFixed(1)+' '+Y(x.u).toFixed(1)).join('L')}" fill="none" stroke="${cu}" stroke-width="3"/><path d="M${X(now)} 4V${H-20}" stroke="currentColor" stroke-dasharray="3 4"/>${[6,12,18].map(t=>`<text x="${X(t)}" y="${H-3}" text-anchor="middle" fill="currentColor" font-size="14">${t===12?'Noon':t%12+(t<12?' AM':' PM')}</text>`).join('')}</svg><div class="key"><span><i style="background:${cs}"></i>Solar</span><span><i style="background:${cu}"></i>Home</span></div><label class="tg"><input type="checkbox" id="pump"${pump?' checked':''}><span>Run the pool pump when the sun is strong</span></label>`;
 $('pump').onchange=e=>{const a=q(x=>x.g);pump=e.target.checked;solDay();const n=day().reduce((s,x)=>s+Math.max(0,x.g)/4,0);say('Grid use today goes from '+kwh(a)+' to '+kwh(n)+'.');$('pump').focus({preventScroll:true})};say('One sample day. The dashed line is '+clock(now)+'.')};
 const solBat=()=>{const b=body(),M=[['save','Save money','Use the sun first, then the battery'],['backup','Keep it full','Ready for a power cut'],['sell','Sell at peak','Send power out from 4 to 9 PM']];

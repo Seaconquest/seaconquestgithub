@@ -56,11 +56,11 @@
     b.setAttribute('aria-label', 'Cookie choice');
     b.innerHTML =
       '<style>#consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:560px;margin:0 auto;' +
-      'background:#14120b;color:#f6f1de;border:1px solid rgba(255,255,255,.25);border-radius:12px;' +
+      'background:#2c1a10;color:#fbf5ea;border:1px solid rgba(255,255,255,.25);border-radius:12px;' +
       'padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.5);font-size:15px;line-height:1.5}' +
       '#consent p{margin:0 0 12px}#consent .cc{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
       '#consent button{font:inherit;font-weight:700;min-height:44px;border-radius:8px;cursor:pointer;' +
-      'background:transparent;color:inherit;border:1px solid #ffd21f}' +
+      'background:transparent;color:inherit;border:1px solid #d3dcc3}' +
       '#consent button:hover{background:rgba(255,210,31,.18)}</style>' +
       '<p>May we use Google Analytics cookies to count visits to this site? It works the same if you say no. ' +
       '<a href="/privacy-policy">Privacy</a></p>' +

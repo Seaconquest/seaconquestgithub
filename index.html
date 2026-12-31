@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:14px;c
 
 <section class="hw" id="hardware"><div class="in">
 <h2>The hardware: one screen, one small box</h2>
-<figure id="turn"><div class="tv"><img src="hardware.webp" width="1800" height="1000" loading="lazy" draggable="false" alt="Framed 9 inch touch display on a kitchen counter with the black and yellow ZoneRevive box, its RS‑232 cable and a small Bluetooth adapter beside it"></div><label class="tn" hidden>Drag the picture to turn it<input type="range" min="0" max="24" step="1" value="12" aria-label="Turn the hardware picture"></label><figcaption>Computer picture of the design, not a photo. The five icons at the top left of the screen are for features still in design.</figcaption></figure>
+<figure id="turn"><div class="tv"><img src="hardware.webp?v=2" width="1800" height="1000" loading="lazy" draggable="false" alt="Framed 9 inch touch display on a kitchen counter with the black and yellow ZoneRevive box, its RS‑232 cable and a small Bluetooth adapter beside it"></div><label class="tn" hidden>Drag the picture to turn it<input type="range" min="0" max="24" step="1" value="12" aria-label="Turn the hardware picture"></label><figcaption>Computer picture of the design, not a photo. The five buttons to the right of Music are for features still in design.</figcaption></figure>
 <div class="wm2"><figure><img src="wall.webp?v=2" width="1340" height="894" loading="lazy" alt="The framed 9 inch display mounted on a wall beside a light switch, with a hand about to touch it"><figcaption>Computer picture of the display on a wall, not a photo.</figcaption></figure><div><h3>On the wall or on the counter</h3><p>Hang it where the old keypad or touch screen used to be, next to the light switch, or stand it on the kitchen counter. On a wall, plan for a USB power outlet behind it or close by.</p></div></div>
 <div class="parts"><div><h3>9 inch touch display</h3><p>In a picture frame, for the wall or the counter. It talks to the box over your Wi-Fi and only needs USB power, so the amplifier stays in the closet.</p></div>
 <div><h3>ZoneRevive box</h3><p>4.9 by 3.5 by 1.4 inches, with two screw tabs. Put it on the shelf or mount it inside the rack.</p></div>
@@ -278,5 +278,5 @@ $('f').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('send'),m=$('m
 try{const q=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),d=await q.json();if(!q.ok||!d.success)throw 0;const ask=$('who').selectedIndex===2;f.reset();if(window.gtag)gtag('event','generate_lead');m.textContent=ask?'Question received. We’ll answer by email.':'Order received, nothing charged. We’ll email you about the fit and the ship date.'}
 catch{m.textContent='That didn’t go through. Check your connection and press the button again.'}b.disabled=false};
 }</script>
-<script src="smart.js?v=5"></script><script src="sound.js?v=2"></script><script src="turn.js?v=1"></script>
+<script src="smart.js?v=5"></script><script src="sound.js?v=2"></script><script src="turn.js?v=2"></script>
 </body></html>
